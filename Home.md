@@ -1,0 +1,27 @@
+Roadmap
+
+Stephan has just kindly added me as a collaborator to the asterisk-java project so I thought I would kick off with putting a small road map up for comment.
+
+Move issue tracking to Git Hub so we are all in one place.
+
+
+1.0
+First objective is to get a 1.0 release out the door.
+
+The 1.0 release will only merge in small bug fixes with no feature enhancements. As you probably know we have sat on 1.0 rc2 for some time so I think its fairly reasonable to push that out the door.
+
+
+1.1
+Do we need a 1.1. One idea here is to build a 1.1 which includes any small enhancements but doesn't address the Asterisk 11/13 issue.
+
+Is this worth doing?
+
+2.0
+The aim for 2.0 is bring Asterisk Java up to date with the latest version of Asterisk.
+The primary target would be Asterisk 13 but I'm going to guess that a lot of the community will want Asterisk 11 support as well.
+
+To make this work are going to need volunteers that can test against each version of Asterisk.
+
+I do note that one of forks includes a number of unit test. I think it would be useful to merge these and possibly extend the no. of unit test available so we have reasonable coverage.
+
+Other suggestions?
