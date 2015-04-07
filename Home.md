@@ -4,6 +4,11 @@ Stephan has just kindly added me as a collaborator to the asterisk-java project 
 
 Move issue tracking to Git Hub so we are all in one place.
 
+As I'm no git expert I intend following the release procedures documented here:
+http://nvie.com/posts/a-successful-git-branching-model/
+
+Note: the release-1.0 branch will be branched from master rather than develop as develop is way ahead of where we need to release from.
+
 
 1.0
 First objective is to get a 1.0 release out the door.
