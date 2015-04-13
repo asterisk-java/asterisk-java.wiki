@@ -12,9 +12,9 @@ You can get in touch via the mailing lists which are at:
 
 Developers:
 
-[https://lists.sourceforge.net/lists/listinfo/asterisk-java-devel]
+https://lists.sourceforge.net/lists/listinfo/asterisk-java-devel
 
 Users:
 
-[https://lists.sourceforge.net/lists/listinfo/asterisk-java-users]
+https://lists.sourceforge.net/lists/listinfo/asterisk-java-users
 
