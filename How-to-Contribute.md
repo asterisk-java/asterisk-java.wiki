@@ -8,8 +8,8 @@ At this point the primary asterisk versions are:
 
 * 1.4
 * 1.8
-* 11 
-* 13
+
+What other version of Asterisk are people using the current Asterisk java release with?
 
 Other versions will be supported if we can get someone to assist with creating the necessary Docker instances.
 
