@@ -10,7 +10,7 @@ http://nvie.com/posts/a-successful-git-branching-model/
 Note: the release-1.0 branch will be branched from master rather than develop as develop is way ahead of where we need to release from.
 
 
-1.0
+# 1.0
 First objective is to get a 1.0 release out the door.
 
 The 1.0 release will only merge in small bug fixes with no feature enhancements. As you probably know we have sat on 1.0 m3 for some time so I think its fairly reasonable to push that out the door.
@@ -24,7 +24,7 @@ Update 29/Apr/15
 Zoumana TRAORE is preparing the 1.0 rc1 and should be out soon!
 
 
-1.1
+# 1.1 
 Enguerrand has proposed creating a 1.1 release as he has a no. of small enhancements that he wants included plus submission from anyone else that is interested.
 
 1.1 will support
@@ -34,7 +34,7 @@ Enguerrand has proposed creating a 1.1 release as he has a no. of small enhancem
 
 No release date suggested as yet.
 
-2.0
+# 2.0
 The aim for 2.0 is bring Asterisk Java up to date with the latest version of Asterisk.
 The primary target would be Asterisk 13 but I'm going to guess that a lot of the community will want Asterisk 11 support as well.
 
