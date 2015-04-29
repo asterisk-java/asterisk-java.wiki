@@ -13,17 +13,38 @@ Note: the release-1.0 branch will be branched from master rather than develop as
 1.0
 First objective is to get a 1.0 release out the door.
 
-The 1.0 release will only merge in small bug fixes with no feature enhancements. As you probably know we have sat on 1.0 rc2 for some time so I think its fairly reasonable to push that out the door.
+The 1.0 release will only merge in small bug fixes with no feature enhancements. As you probably know we have sat on 1.0 m3 for some time so I think its fairly reasonable to push that out the door.
+
+1.0 will support:
+* 1.4
+* 1.6
+* 1.8
+
+Update 29/Apr/15
+Zoumana TRAORE is preparing the 1.0 rc1 and should be out soon!
 
 
 1.1
-Do we need a 1.1. One idea here is to build a 1.1 which includes any small enhancements but doesn't address the Asterisk 11/13 issue.
+Enguerrand has proposed creating a 1.1 release as he has a no. of small enhancements that he wants included plus submission from anyone else that is interested.
 
-Is this worth doing?
+1.1 will support
+* 1.4
+* 1.6
+* 1.8
+
+No release date suggested as yet.
 
 2.0
 The aim for 2.0 is bring Asterisk Java up to date with the latest version of Asterisk.
 The primary target would be Asterisk 13 but I'm going to guess that a lot of the community will want Asterisk 11 support as well.
+
+Supported versions:
+* 1.4
+* 1.6
+* 1.8
+* 11
+* 12 (maybe)
+* 13
 
 To make this work are going to need volunteers that can test against each version of Asterisk.
 
