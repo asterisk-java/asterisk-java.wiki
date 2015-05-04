@@ -23,8 +23,14 @@ The 1.0 release will only merge in small bug fixes with no feature enhancements.
 Update 29/Apr/15
 Zoumana TRAORE is preparing the 1.0 rc1 and should be out soon!
 
+Update 5/May/15
+Zoumana has pushed the 1.0 rc1 release out and it is now available for download.
+
+We expect to push the 1.0 GA out on the 1st June 2015.
+
 
 # 1.1 
+
 Enguerrand has proposed creating a 1.1 release as he has a no. of small enhancements that he wants included plus submission from anyone else that is interested.
 
 1.1 will support
