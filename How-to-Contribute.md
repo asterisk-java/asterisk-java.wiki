@@ -2,6 +2,13 @@ Firstly check the roadmap, the first cab of the rank is getting an official 1.0 
 
 To get a stable release we are looking to set up a reasonable setup of unit tests which can be run against various versions of asterisk.
 
+Pull requests:
+
+Please ensure that your code has been formatted in keeping with the AJ code style.
+Stefan has contributed an eclipse formatter to make life a little easier.
+
+https://github.com/asterisk-java/asterisk-java/blob/master/codestyle.xml
+
 Tasks:
 
 1.0
