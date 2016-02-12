@@ -17,17 +17,17 @@ It is also necessary to add these entries to your maven settings.xml
             <password>password</password>                                                                                                                                                                                                                    
         </server>                                                                                                                                                                                                                                          
     </servers>                                                                                                                                                                                                                                     
-  <profiles>                                                                                                                                                                                                                                     
-                                                                                                                                                                                                                                                       
-    <profile>                                                                                                                                                                                                                                          
-      <id>ossrh</id>                                                                                                                                                                                                                                   
-      <activation>                                                                                                                                                                                                                                     
-        <activeByDefault>true</activeByDefault>                                                                                                                                                                                                        
-      </activation>                                                                                                                                                                                                                                    
-      <properties>
-        <gpg.executable>gpg2</gpg.executable>
-        <gpg.passphrase>pass-phrase</gpg.passphrase>
-        <gpg.keyname>key name</gpg.keyname>
-      </properties>
-    </profile>
+    <profiles>                                                                                                                                                                                                                                     
+        <profile>                                                                                                                                                                                                                                          
+             <id>ossrh</id>                                                                                                                                                                                                                                   
+             <activation>                                                                                                                                                                                                                                     
+                  <activeByDefault>true</activeByDefault>                                                                                                                                                                                                        
+             </activation>                                                                                                                                                                                                                                    
+             <properties>
+                 <gpg.executable>gpg2</gpg.executable>
+                 <gpg.passphrase>pass-phrase</gpg.passphrase>
+                 <gpg.keyname>key name</gpg.keyname>
+             </properties>
+        </profile>
+     </profiles>
 `
