@@ -14,7 +14,7 @@ It is also necessary to add these entries to your maven settings.xml
 
     <servers>  
         <server>                                                                                                                                                                                                                                               
-            <id>ossrh</id>                                                                                                                                                                                                                                   
+            <id>ossrh</id>  <!-- referenced in pom.xml -->                                                                                                                                                                                                                                 
             <username>username</username>                                                                                                                                                                                                                   
             <password>password</password>                                                                                                                                                                                                                    
         </server>                                                                                                                                                                                                                                          
