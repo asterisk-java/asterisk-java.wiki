@@ -9,16 +9,16 @@ This command will push a build to the staging repository
 The staging repository is located at https://oss.sonatype.org/#stagingRepositories
 
 It is also necessary to add these entries to your maven settings.xml
-`
-  <servers>  
-    <server>                                                                                                                                                                                                                                               
-      <id>ossrh</id>                                                                                                                                                                                                                                   
-      <username>username</username>                                                                                                                                                                                                                   
-      <password>password</password>                                                                                                                                                                                                                    
-    </server>                                                                                                                                                                                                                                          
+
+    <servers>  
+        <server>                                                                                                                                                                                                                                               
+            <id>ossrh</id>                                                                                                                                                                                                                                   
+            <username>username</username>                                                                                                                                                                                                                   
+            <password>password</password>                                                                                                                                                                                                                    
+        </server>                                                                                                                                                                                                                                          
                                                                                                                                                                                                                                                        
                                                                                                                                                                                                                                                        
-  </servers>                                                                                                                                                                                                                                     
+    </servers>                                                                                                                                                                                                                                     
   <profiles>                                                                                                                                                                                                                                     
                                                                                                                                                                                                                                                        
     <profile>                                                                                                                                                                                                                                          
