@@ -8,6 +8,8 @@ This command will push a build to the staging repository
 
 The staging repository is located at https://oss.sonatype.org/#stagingRepositories
 
+It is necessary to install the private key to be able to deploy to maven central
+
 It is also necessary to add these entries to your maven settings.xml
 
     <servers>  
