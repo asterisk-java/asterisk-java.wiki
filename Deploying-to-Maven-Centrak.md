@@ -28,7 +28,7 @@ It is also necessary to add these entries to your maven settings.xml
              <properties>
                  <gpg.executable>gpg2</gpg.executable>
                  <gpg.passphrase>pass-phrase</gpg.passphrase>
-                 <gpg.keyname>key name</gpg.keyname>
+                 <gpg.keyname>private key name</gpg.keyname>
              </properties>
         </profile>
      </profiles>
