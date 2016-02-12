@@ -5,3 +5,6 @@ These links were useful when setting up to deploy to maven central
 
 This command will push a build to the staging repository
 * mvn clean deploy -P release
+
+The staging repository is located at https://oss.sonatype.org/#stagingRepositories
+
