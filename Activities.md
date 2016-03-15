@@ -12,8 +12,6 @@ So lets start of with a comparison between dialing with raw Actions and Events a
 
 So this is how you dial using raw Asterisk Actions and events. Its worth noting that this example isn't complete as it gives you no way of cancelling the dial.
 
-`
-
         ManagerConnection managerConnection = factory.createManagerConnection();
         // connect to Asterisk and log in
         managerConnection.login();
@@ -37,53 +35,54 @@ So this is how you dial using raw Asterisk Actions and events. Its worth noting 
 
         // and finally log off and disconnect
         managerConnection.logoff();
-`
+
 
 Now lets compare the above incomplete example with an Activity
 
-`
+
     iPBX pbx = PBXFactory.getActivePBX();
 
-iEndPoint from = pbx.buildEndPoint("100", Tech.SIP);
-iCallerID fromCLID = pbx.buildCallerID("8320 8100", "Noojee Telephony");
+    iEndPoint from = pbx.buildEndPoint("100", Tech.SIP);
+    iCallerID fromCLID = pbx.buildCallerID("8320 8100", "Noojee Telephony");
+    
+    iEndPoint to = pbx.buildEndPoint("555 1234", Tech.SIP);
+    iCallerID toCLID = pbx.buildCallerID("555 1234", "Person I'm calling");
+    
+    
+    // Dial 555 1234 from extension 100.
+    iDialActivity dial = pbx.dial(null, to, toCLID, from, fromCLID);
 
-iEndPoint to = pbx.buildEndPoint("555 1234", Tech.SIP);
-iCallerID toCLID = pbx.buildCallerID("555 1234", "Person I'm calling");
+    // The channel is now up but the remote end may not have answered as yet.
 
+    // if you want to cancel (hangup the dial) even before it is answered.
+    dial.markCancelled();
 
-// Dial 555 1234 from extension 100.
-iDialActivity dial = pbx.dial(null, to, toCLID, from, fromCLID);
+    // or wait for the call to be answered
+    iCall call = dial.getNewCall();
 
-// The channel is now up but the remote end may not have answered as yet.
+    // Now hangup the call
+    pbx.hangup(call.getLocalChannel());
 
-// if you want to cancel (hangup the dial) even before it is answered.
-dial.markCancelled();
-
-// or wait for the call to be answered
-iCall call = dial.getNewCall();
-
-// Now hangup the call
-pbx.hangup(call.getLocalChannel());
-
-`
 
 The above code uses an 'synchronise' version of the iPBX.dial method. Each activity can be called synchronously or asynchronously. In real applications you would normally use the async version more examples later.
 
 You probably notice a few unfamiliar classes and interfaces in the above example:
-iEndPoint
-iCall
-iChannel
+*iEndPoint
+*iCall
+*iChannel
 
-Along with activities we have introduce a set of classes and interfaces that are designed to better encaptulate a number of key entities in asterisk java.
+Along with activities we have introduce a set of classes and interfaces that are designed to better encapsulate a number of key entities in asterisk java.
 
-Tradionally 'channels' have been passed around as strings such as 'sip/100' the problem with this is that we can't take advantage of Java's type checking and we end up having lots of duplicated string manipulation logic for channels.
+Traditionally 'channels' have been passed around as strings such as 'sip/100' the problem with this is that we can't take advantage of Java's type checking and we end up having lots of duplicated string manipulation logic for channels.
 In many cases the asterisk-java events actually confuse channels and endpoints which makes it easy to mis-use the interfaces.
+
 For clarity:
+
 Channel - is an entity representing part of a call. A connected call is normally composed of two channels.
 EndPoint - is a dial target such as an extension number or a phone number.
 
 The iChannel and iEndPoint interface remove these difficulties as well as delivering a collection of useful methods that can be performed on each of these interfaces.
 
 The second problem with passing channels with strings is that channels can be renamed during the life of a call.  Many asterisk-java applications fail to recognize that channels can be renamed (unless you us sjSIP). Renames are temporary states that a channel goes through (during actions like transfers) but if you try to perform an operation on a channel whilst it is being renamed your action will fail.
-To fix this problem Activies actually use a ChannelProxy class which wraps an actual Channel. When you recieve an iChannel as the result of a call you are actually receiving an ChannelProxy which then wraps the Channel. The power of the ChannelProxy is that it manages the Channel through any rename events so that you can always be certain that if you manipulate a channel your action will actually succeed even if a rename is in progress.
+To fix this problem Activites actually use a ChannelProxy class which wraps the actual Channel class. When you receive an iChannel as the result you are actually receiving an ChannelProxy which then wraps the Channel. The power of the ChannelProxy is that it manages the Channel through any rename events so that you can always be certain that if you manipulate a channel your action will actually succeed even if a rename is in progress.
 
