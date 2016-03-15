@@ -13,6 +13,7 @@ So lets start of with a comparison between dialing with raw Actions and Events a
 So this is how you dial using raw Asterisk Actions and events. Its worth noting that this example isn't complete as it gives you no way of cancelling the dial.
 
 `
+
         ManagerConnection managerConnection = factory.createManagerConnection();
         // connect to Asterisk and log in
         managerConnection.login();
