@@ -9,15 +9,11 @@ Whilst there is a chunk of work todo Activities already make working with Asteri
 
 So come and help us we need:
 
-*Unit test
-
-*Improved documentation
-
-*Cleanup of the API
-
-*Additional activities identified and implemented.
-
-*Better model for naming/organising Channel operands.
+    *Unit test
+    *Improved documentation
+    *Cleanup of the API
+    *Additional activities identified and implemented.
+    *Better model for naming/organising Channel operands.
 
 
 Traditionally when communicating with Asterisk you sent Actions and received Events and responses.
