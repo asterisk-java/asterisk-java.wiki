@@ -41,8 +41,7 @@ So this is how you dial using raw Asterisk Actions and events. Its worth noting 
 Now lets compare the above incomplete example with an Activity
 
 `
-
-iPBX pbx = PBXFactory.getActivePBX();
+    iPBX pbx = PBXFactory.getActivePBX();
 
 iEndPoint from = pbx.buildEndPoint("100", Tech.SIP);
 iCallerID fromCLID = pbx.buildCallerID("8320 8100", "Noojee Telephony");
