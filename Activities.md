@@ -86,3 +86,68 @@ The iChannel and iEndPoint interface remove these difficulties as well as delive
 The second problem with passing channels with strings is that channels can be renamed during the life of a call.  Many asterisk-java applications fail to recognize that channels can be renamed (unless you us sjSIP). Renames are temporary states that a channel goes through (during actions like transfers) but if you try to perform an operation on a channel whilst it is being renamed your action will fail.
 To fix this problem Activites actually use a ChannelProxy class which wraps the actual Channel class. When you receive an iChannel as the result you are actually receiving an ChannelProxy which then wraps the Channel. The power of the ChannelProxy is that it manages the Channel through any rename events so that you can always be certain that if you manipulate a channel your action will actually succeed even if a rename is in progress.
 
+So now that we can easily dial a number and get an iCall back, lets do some interesting things to the call.
+
+    // Need to get the list of channels that make up a call?
+    // Remember that a call could be a conference call so it could have three or more channels.
+    List<iChannel> channels = call.getChannels();
+
+    // Lets do a blind transfer of the call.
+    iEndPoint mySuperviser = pbx.buildEndPoint("101", Tech.SIP);
+    iCallerID toCallerID = pbx.buildEndPoint("100", "Show this to my supervisor");
+
+    // blind transfer the remote party (the person we originally dialed) to my supervisor
+    // don't auto answer the call (that would be rude) and 
+    // wait 30 seconds for the call to be answered or give up
+    iBlindTransferActivity blindTransfer = pbx.blindTransfer(call, OperandChannel.REMOTE_PARTY, mySupervisor,  toCallerID, false, 30);
+
+    if (blindTransfer.getCompletionCause() == CompletionCause.BRIDGED)
+    {
+        // call was answered.
+        iCall callTransferedToSupervisor = blindTransfer.getNewCall();
+        // be rude and now hangup
+        pbx.hangup(callTransferedToSupervisor.getLocalParty());
+    }
+    
+This time lets put the call on hold
+
+    // First we need to split the call into its two channels
+    iSplitActivity split = pbx.split(call);
+    
+    // now we have split the call into two separate calls we can deal with them separately.
+    pbx.hangup(split.getLHSCall().getLocalParty());
+    iCall heldCall = split.getRHSCall().getLocalParty();
+    // Now hold the call.
+    pbx.hold(heldCall);
+
+
+The above code splits the call into two separate calls, hangs up the call to your handset and puts the remote party on hold.
+The methods getLHSCall and getRHSCall mean get LEFT HAND SIDE and get RIGHT HAND SIDE. This terminology is somewhat opaque and we are looking for a better way of naming these methods.
+For now the LHS will always be the originating party and the RHS the called party.
+After a split there is only one channel per Call and both are marked as the local party.
+
+So now lets take the call of hold. We do this by blind transfering the call back to your extension using autoanswer.
+
+    // Lets do a blind transfer of the onhold call back to your own extension
+    iEndPoint myPhone = pbx.buildEndPoint("100", Tech.SIP);
+    iCallerID toCallerID = pbx.buildEndPoint("100", "Show this to my supervisor");
+
+    // blind transfer the remote party (the person we originally dialed) to my supervisor
+    // don't auto answer the call (that would be rude) and 
+    // wait 30 seconds for the call to be answered or give up
+    iBlindTransferActivity blindTransfer = pbx.blindTransfer(heldCall, OperandChannel.LOCAL_PARTY, myPhone,  toCallerID, true, 30);
+
+    if (blindTransfer.getCompletionCause() == CompletionCause.BRIDGED)
+    {
+        // call was answered and is no longer on hold.
+        iCall callTransferedToSupervisor = blindTransfer.getNewCall();
+    }
+
+
+So now lets Mute a call. Firstly we need to check that our version of asterisk supports the mute operation.
+
+    if (pbx.isMuteSupported())
+    {
+        pbx.mute(call.getChannel(OperandChannel.REMOTE_PARTY));
+    }
+
