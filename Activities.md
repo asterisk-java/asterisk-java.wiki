@@ -49,6 +49,7 @@ In many cases the asterisk-java events actually confuse channels and endpoints w
 For clarity:
 
 Channel - is an entity representing part of a call. A connected call is normally composed of two channels. The Channel essentially wraps an Asterisk channel.
+
 EndPoint - is a dial target such as an extension number or a phone number.
 
 The Channel and EndPoint interface remove the above noted difficulties as well as delivering a collection of useful methods that can be performed on each of these interfaces.
