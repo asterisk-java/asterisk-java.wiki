@@ -139,7 +139,7 @@ public class MyAsteriskSettings implements AsteriskSettings
 }
 ``` 
 
-Your now set to make your first call.
+You're now set to make your first call.
 
 When your application starts you need to do a once off initialisation of the PBXFactory.
 
