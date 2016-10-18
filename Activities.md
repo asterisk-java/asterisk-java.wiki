@@ -36,10 +36,10 @@ PBX pbx = PBXFactory.getActivePBX();
 Most activities have both a synchronous and an asynchronous method. The synchronous method is for quick and dirty functions but real programs should normally us the asynchronous method as the synchronous methods can result in your code hanging for long periods of time whilst a pbx action completes.
 
 You probably notice a few unfamiliar classes and interfaces when you start using Activities:
-*EndPoint
-*Call
-*Channel
-*Trunk
+* EndPoint
+* Call
+* Channel
+* Trunk
 
 Along with activities we have introduce a set of classes and interfaces that are designed to better encapsulate a number of key concepts in asterisk java.
 
