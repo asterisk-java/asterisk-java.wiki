@@ -56,40 +56,47 @@ So this is how you dial using raw Asterisk Actions and events. Its worth noting 
 Now lets compare the above incomplete example with an Activity
 
 
-    iPBX pbx = PBXFactory.getActivePBX();
+        PBX pbx = PBXFactory.getActivePBX();
 
-    iEndPoint from = pbx.buildEndPoint("100", Tech.SIP);
-    iCallerID fromCLID = pbx.buildCallerID("8320 8100", "Noojee Telephony");
-    
-    iEndPoint to = pbx.buildEndPoint("555 1234", Tech.SIP);
-    iCallerID toCLID = pbx.buildCallerID("555 1234", "Person I'm calling");
-    
-    
-    // Dial 555 1234 from extension 100.
-    iDialActivity dial = pbx.dial(null, to, toCLID, from, fromCLID);
+        // The trunk MUST match the section header (e.g. [default]) that appears
+        // in your /etc/asterisk/sip.d file (assuming you are using a SIP trunk).
+        // The trunk is used to select which SIP trunk to dial through.
+        Trunk trunk = pbx.buildTrunk("default");
 
-    // The channel is now up but the remote end may not have answered as yet.
+        // We are going to dial from extension 100
+        EndPoint from = pbx.buildEndPoint(TechType.SIP, "100");
+        // The caller ID to show on extension 100.
+        CallerID fromCallerID = pbx.buildCallerID("100", "My Phone");
 
-    // if you want to cancel (hangup the dial) even before it is answered.
-    dial.markCancelled();
+        // The caller ID to display on the called parties phone
+        CallerID toCallerID = pbx.buildCallerID("83208100", "Asterisk Java is calling");
+        // The party we are going to call.
+        EndPoint to = pbx.buildEndPoint(TechType.SIP, trunk, "5551234");
 
-    // or wait for the call to be answered
-    iCall call = dial.getNewCall();
+        // Trunk is currently ignored so set to null
+        // The call is dialed and only returns when the call comes up (it
+        // doesn't wait for the remote end to answer).
+        DialActivity dial = pbx.dial(from, fromCallerID, to, toCallerID);
 
-    // Now hangup the call
-    pbx.hangup(call.getLocalChannel());
+        Call call = dial.getNewCall();
+		
+		 // leave the call up for 20 seconds so we can play        
+        Thread.sleep(20000);
+
+        pbx.hangup(call);
 
 
-The above code uses an 'synchronise' version of the iPBX.dial method. Each activity can be called synchronously or asynchronously. In real applications you would normally use the async version more examples later.
+The above code uses a 'synchronise' version of the iPBX.dial method. Each activity can be called synchronously or asynchronously. In real applications you would normally use the async version, more examples later.
 
 You probably notice a few unfamiliar classes and interfaces in the above example:
-*iEndPoint
-*iCall
-*iChannel
+*EndPoint
+*Call
+*Channel
+*Trunk
 
 Along with activities we have introduce a set of classes and interfaces that are designed to better encapsulate a number of key entities in asterisk java.
 
-Traditionally 'channels' have been passed around as strings such as 'sip/100' the problem with this is that we can't take advantage of Java's type checking and we end up having lots of duplicated string manipulation logic for channels.
+Traditionally 'channels' have been passed around as strings such as 'sip/100'. The problem with this method is that we can't take advantage of Java's type checking and we end up having lots of duplicated string manipulation logic for channels.
 In many cases the asterisk-java events actually confuse channels and endpoints which makes it easy to mis-use the interfaces.
 
 For clarity:
@@ -97,20 +104,20 @@ For clarity:
 Channel - is an entity representing part of a call. A connected call is normally composed of two channels.
 EndPoint - is a dial target such as an extension number or a phone number.
 
-The iChannel and iEndPoint interface remove these difficulties as well as delivering a collection of useful methods that can be performed on each of these interfaces.
+The Channel and EndPoint interface remove these difficulties as well as delivering a collection of useful methods that can be performed on each of these interfaces.
 
 The second problem with passing channels with strings is that channels can be renamed during the life of a call.  Many asterisk-java applications fail to recognize that channels can be renamed (unless you us sjSIP). Renames are temporary states that a channel goes through (during actions like transfers) but if you try to perform an operation on a channel whilst it is being renamed your action will fail.
-To fix this problem Activites actually use a ChannelProxy class which wraps the actual Channel class. When you receive an iChannel as the result you are actually receiving an ChannelProxy which then wraps the Channel. The power of the ChannelProxy is that it manages the Channel through any rename events so that you can always be certain that if you manipulate a channel your action will actually succeed even if a rename is in progress.
+To fix this problem Activities actually use a ChannelProxy class which wraps the actual ChannelImpl class. When you receive a Channel you are actually receiving an ChannelProxy which then wraps the ChannelImpl. The power of the ChannelProxy is that it manages the underlying Asterisk channel through any rename events so that you can always be certain that if you manipulate a Channel your action will actually succeed even if a rename is in progress.
 
-So now that we can easily dial a number and get an iCall back, lets do some interesting things to the call.
+So now that we can easily dial a number and get an 'Call' object back, lets do some interesting things to the call.
 
     // Need to get the list of channels that make up a call?
     // Remember that a call could be a conference call so it could have three or more channels.
-    List<iChannel> channels = call.getChannels();
+    List<Channel> channels = call.getChannels();
 
     // Lets do a blind transfer of the call.
-    iEndPoint mySuperviser = pbx.buildEndPoint("101", Tech.SIP);
-    iCallerID toCallerID = pbx.buildEndPoint("100", "Show this to my supervisor");
+    EndPoint mySuperviser = pbx.buildEndPoint("101", Tech.SIP);
+    CallerID toCallerID = pbx.buildEndPoint("100", "Show this to my supervisor");
 
     // blind transfer the remote party (the person we originally dialed) to my supervisor
     // don't auto answer the call (that would be rude) and 
@@ -120,9 +127,9 @@ So now that we can easily dial a number and get an iCall back, lets do some inte
     if (blindTransfer.getCompletionCause() == CompletionCause.BRIDGED)
     {
         // call was answered.
-        iCall callTransferedToSupervisor = blindTransfer.getNewCall();
+        Call callTransferedToSupervisor = blindTransfer.getNewCall();
         // be rude and now hangup
-        pbx.hangup(callTransferedToSupervisor.getLocalParty());
+        pbx.hangup(callTransferedToSupervisor);
     }
     
 This time lets put the call on hold
@@ -131,8 +138,8 @@ This time lets put the call on hold
     iSplitActivity split = pbx.split(call);
     
     // now we have split the call into two separate calls we can deal with them separately.
-    pbx.hangup(split.getLHSCall().getLocalParty());
-    iCall heldCall = split.getRHSCall().getLocalParty();
+    pbx.hangup(split.getLHSCall());
+    Call heldCall = split.getRHSCall();
     // Now hold the call.
     pbx.hold(heldCall);
 
@@ -142,11 +149,11 @@ The methods getLHSCall and getRHSCall mean get LEFT HAND SIDE and get RIGHT HAND
 For now the LHS will always be the originating party and the RHS the called party.
 After a split there is only one channel per Call and both are marked as the local party.
 
-So now lets take the call of hold. We do this by blind transfering the call back to your extension using autoanswer.
+So now lets take the call off hold. We do this by blind transferring the call back to your extension using autoanswer.
 
     // Lets do a blind transfer of the onhold call back to your own extension
-    iEndPoint myPhone = pbx.buildEndPoint("100", Tech.SIP);
-    iCallerID toCallerID = pbx.buildEndPoint("100", "Show this to my supervisor");
+    EndPoint myPhone = pbx.buildEndPoint("100", Tech.SIP);
+    CallerID toCallerID = pbx.buildEndPoint("100", "Show this to my supervisor");
 
     // blind transfer the remote party (the person we originally dialed) to my supervisor
     // don't auto answer the call (that would be rude) and 
@@ -156,7 +163,7 @@ So now lets take the call of hold. We do this by blind transfering the call back
     if (blindTransfer.getCompletionCause() == CompletionCause.BRIDGED)
     {
         // call was answered and is no longer on hold.
-        iCall callTransferedToSupervisor = blindTransfer.getNewCall();
+        Call callTransferedToSupervisor = blindTransfer.getNewCall();
     }
 
 
@@ -164,6 +171,7 @@ So now lets Mute a call. Firstly we need to check that our version of asterisk s
 
     if (pbx.isMuteSupported())
     {
+    	// We mute the remote party so we can hear them but they can't hear us.
         pbx.mute(call.getChannel(OperandChannel.REMOTE_PARTY));
     }
 
