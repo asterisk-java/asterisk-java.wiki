@@ -24,7 +24,7 @@ read = system,call,log,verbose,command,agent,user
 write = system,call,log,verbose,command,agent,user
 ```
 
-Replace the ip address 1.1.1.1 with the ip address of the client that will run you asterisk-java application.
+Replace the ip address 1.1.1.1 with the ip address of the client that will run your asterisk-java application.
 
 Save manager.conf and restart Asterisk [asterisk should actually reload this file each time you attempt to make a manager connection.
 
