@@ -6,9 +6,9 @@ Asterisk-Java is a java library that provides an API to control and interact wit
 
 The easiest way to get started programming with Asterisk is via Activities which are new to Asterisk-Java 2.0.
 
-The aim of Activities is to provide a high level abstracted API that lets you build clear telephony applications without requiring detailed knowledge of how the raw Asterisk interfaces work.
+The aim of Activities is to provide a high level abstracted API that lets you build complex telephony applications without requiring detailed knowledge of how the raw Asterisk interfaces work.
 
-Before you can use Asterisk-Java your Asterisk server must be configured to all Asterisk Manager Interface (AMI) connections.
+Before you can use Asterisk-Java your Asterisk server must be configured to allow Asterisk Manager Interface (AMI) connections.
 
 To create an AMI connection point you need to configure:
 
