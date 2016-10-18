@@ -15,13 +15,14 @@ To create an AMI connection point you need to configure:
 /etc/asterisk/manager.conf
 
 Enter the following configuration in the manager.conf file.
-
+```
 [myconnection]
 secret=agoodpassword
 deny=0.0.0.0/0.0.0.0
 permit=1.1.1.1/32 
 read = system,call,log,verbose,command,agent,user
 write = system,call,log,verbose,command,agent,user
+```
 
 Replace the ip address 1.1.1.1 with the ip address of the client that will run you asterisk-java application.
 
@@ -29,6 +30,7 @@ Save manager.conf and restart Asterisk [asterisk should actually reload this fil
 
 Now create a java class file that implements AsteriskSettings
 
+```
 package com.mycompany.asterisk;
 
 import org.asteriskjava.pbx.internal.asterisk.AsteriskSettings;
@@ -135,13 +137,14 @@ public class MyAsteriskSettings implements AsteriskSettings
     }
 
 }
- 
+``` 
 
 Your now set to make your first call.
 
-When your application starts you need to do a once of initialisation of the PBXFactory.
+When your application starts you need to do a once off initialisation of the PBXFactory.
 
-		/**
+```
+	/**
     	 * Initialise the PBX Factory. You need to implement your own AsteriskSettings class.
     	 */
         PBXFactory.init(new MyAsteriskSettings());
@@ -149,20 +152,20 @@ When your application starts you need to do a once of initialisation of the PBXF
         /**
          * Activities utilise an agi entry point in your dial plan.
          * You can create your own entry point in dialplan or have
-         * asterisk-java add it automatically
+         * asterisk-java add it automatically as we do here.
          */
         AsteriskPBX asteriskPbx = (AsteriskPBX) PBXFactory.getActivePBX();
         asteriskPbx.createAgiEntryPoint();
-    
+```    
     
 Now that Asterisk-java is initialised and you are connected to the Asterisk server you are ready to dial.
 
+```
     static private void dial()
     {
         try
         {
             PBX pbx = PBXFactory.getActivePBX();
-
 
             // We are going to dial from extension 100 to 5551234
             
@@ -173,16 +176,18 @@ Now that Asterisk-java is initialised and you are connected to the Asterisk serv
 
             // We are going to dial from extension 100
             EndPoint from = pbx.buildEndPoint(TechType.SIP, "100");
-            // The caller ID to show on extension 100.
-            CallerID fromCallerID = pbx.buildCallerID("100", "My Phone");
+            // Provide confirmation to the agent which no. we are dialing by
+            // showing it on their handset.
+            CallerID fromCallerID = pbx.buildCallerID("5551234", "Dialing");
 
-            // The caller ID to display on the called parties phone
-            CallerID toCallerID = pbx.buildCallerID("83208100", "Asterisk Java is calling");
+            // The caller ID to display on the called parties phone.
+            // On most systems the caller id name part won't display
+            CallerID toCallerID = pbx.buildCallerID("5558100", "Asterisk Java is calling");
             // The party we are going to call.
             EndPoint to = pbx.buildEndPoint(TechType.SIP, trunk, "5551234");
 
-			 // Now dial the call. This method won't return until the call is answered
-			 // or the dial timeout is reached.
+	 // Now dial. This method won't return until the call is answered
+	 // or the dial timeout is reached.
             DialActivity dial = pbx.dial(null, from, fromCallerID, to, toCallerID);
 
 			 // We should have a live call here.			
@@ -199,5 +204,5 @@ Now that Asterisk-java is initialised and you are connected to the Asterisk serv
         }
  
     }
-
+```
 
