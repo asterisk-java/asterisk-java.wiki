@@ -54,7 +54,7 @@ For clarity:
 
 **EndPoint** - is a dial target such as an extension number or a phone number.
 
-** Trunk **
+**Trunk** - A trunk that you dial through. Typically this is a SIP or ISDN trunk such as SIP/default.
 
 The Channel and EndPoint interface remove the above noted difficulties as well as delivering a collection of useful methods that can be performed on each of these interfaces.
 
