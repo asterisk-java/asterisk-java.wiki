@@ -19,3 +19,6 @@ Users:
 
 https://lists.sourceforge.net/lists/listinfo/asterisk-java-users
 
+JavaDoc:
+
+http://fshareit.com/java/asterisk/asterisk-java/1.1.0-beta-javadoc
