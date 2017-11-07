@@ -1,19 +1,5 @@
 Activities are a new layer coming to Asterisk-Java 2.0.
 
-Development of Activities is still a work in progress and so the final API is likely to change.
-
-We are really looking for feedback on cleaning up the API and additional testing.
-We are currently using a subset of the Activities in a production environment but there are some activities that we rarely use and as such are poorly tested. We need more help with testing as well as work to flesh out the set of Activities on offer.
-
-Whilst there is a chunk of work todo Activities already make working with Asterisk a pleasant experience rather than the night mare it can be.
-
-So come and help us we need:
-
-    *Unit test
-    *Improved documentation
-    *Cleanup of the API
-    *Additional activities identified and implemented.
-    *Better model for naming/organising Channel operands.
 
 
 Traditionally when communicating with Asterisk you sent Actions and received Events and responses.
