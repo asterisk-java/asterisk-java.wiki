@@ -36,9 +36,9 @@ PBX pbx = PBXFactory.getActivePBX();
 Most activities have both a synchronous and an asynchronous method. The synchronous method is for quick and dirty functions but real programs should normally us the asynchronous method as the synchronous methods can result in your code hanging for long periods of time whilst a pbx action completes.
 
 You probably notice a few unfamiliar classes and interfaces when you start using Activities:
-* EndPoint
 * Call
 * Channel
+* EndPoint
 * Trunk
 
 Along with activities we have introduce a set of classes and interfaces that are designed to better encapsulate a number of key concepts in asterisk java.
@@ -48,9 +48,13 @@ In many cases the asterisk-java events actually confuse channels and endpoints w
 
 For clarity:
 
-Channel - is an entity representing part of a call. A connected call is normally composed of two channels. The Channel essentially wraps an Asterisk channel.
+**Call** - holds one or more channels that are bridged.
 
-EndPoint - is a dial target such as an extension number or a phone number.
+**Channel** - is an entity representing part of a call. A connected call is normally composed of two channels. The Channel essentially wraps an Asterisk channel.
+
+**EndPoint** - is a dial target such as an extension number or a phone number.
+
+**Trunk** - A trunk that you dial through. Typically this is a SIP or ISDN trunk such as SIP/default.
 
 The Channel and EndPoint interface remove the above noted difficulties as well as delivering a collection of useful methods that can be performed on each of these interfaces.
 
