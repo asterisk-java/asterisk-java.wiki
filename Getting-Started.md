@@ -35,106 +35,40 @@ package com.mycompany.asterisk;
 
 import org.asteriskjava.pbx.internal.asterisk.AsteriskSettings;
 
-public class MyAsteriskSettings implements AsteriskSettings
+package org.asteriskjava.examples.activities;
+
+import org.asteriskjava.pbx.DefaultAsteriskSettings;
+
+public class ExamplesAsteriskSettings extends DefaultAsteriskSettings
 {
 
-    @Override
-    public int getManagerPortNo()
-    {
-        return 5060;
-    }
+	@Override
+	public String getManagerPassword()
+	{
+		// this password MUST match the password (secret=) in manager.conf
+		return "a good password";
+	}
 
-    @Override
-    public String getManagerPassword()
-    {
-    	// this password MUST match the password (secret=) in manager.conf
-        return "agoodpassword";
-    }
-
-    @Override
-    public String getManagerUsername()
-    {
-    	// this MUST match the section header '[myconnection]' in manager.conf
+	@Override
+	public String getManagerUsername()
+	{
+		// this MUST match the section header '[myconnection]' in manager.conf
         return "myconnection";
-    }
+	}
 
-    @Override
-    public String getAsteriskIP()
-    {
-    	// The IP address or FQDN of your Asterisk server.
+	@Override
+	public String getAsteriskIP()
+	{
+		// The IP address or FQDN of your Asterisk server.
         return "2.2.2.2";
-    }
+	}
 
-    @Override
-    public Integer getMeetmeBaseAddress()
-    {
-    	// We use conference rooms. Just make certain that the base address
-    	// doesn't overlapy any conference rooms you are currently running on your pbx.
-    	// You should probably allow 200 conference rooms here e.g. (3000-3200)
-    	// Actions like transfers (and conference calls) use a conference room.
-        return new Integer(3000);
-    }
-
-    @Override
-    public boolean getDisableBridge()
-    {
-    	// Return false if you version of asterisk supports bridging channels.
-    	// All version after 1.8 support bridging.
-        return false;
-    }
-
-    @Override
-    public String getManagementContext()
-    {
-    	// This is an asterisk dialplan context.
-    	// Simply pick a context which doesn't already exist
-    	// and use AsteriskPBX.createAgiEntryPoint() 
-    	// to inject the necessary dialplan used by asterisk-java
-        return "asteriskjava";
-    }
-
-    @Override
-    public String getExtensionPark()
-    {
-    	// Return an asterisk dialplan extension (within the Management Context)
-    	// that will be used to park calls.
-    	// Just ensure that its a unique asterisk dialplan extension name.
-        return "asterisk-java-park";
-    }
-
-    @Override
-    public int getDialTimeout()
-    {
-        // Return the amount of time to wait (in seconds) when dialing before we give up
-        // when the call isn't answered
-        return 30;
-    }
-
-    @Override
-    public String getAutoAnswer()
-    {
-    	// Return the auto-answer heading used by your organisations handsets
-    	// to force them to auto-answer when we ring the handset.
-    	// Bad luck if you have incompatible handsets.
-        return "Call-Info:\; answer-after=0";
-    }
-
-    @Override
-    public String getAgiExtension()
-    {
-    	// Return an asterisk dialplan extension (within the Management Context)
-    	// that will be used to inject the agi dialplan entry point used by Activites..
-    	// Just ensure that its a unique asterisk dialplan extension name.
-        return "asterisk-java-agi";
-    }
-
-    @Override
-    public boolean getCanDetectHangup()
-    {
-    	// Return try if the telephony tech you are dialing from can reliabily 
-    	// detect hangups.
-        return true;
-    }
+	@Override
+	public String getAgiHost()
+	{
+		// The IP Address or FQDN of you asterisk-java application.
+		return "1.1.1.1";
+	}
 
 }
 ``` 
