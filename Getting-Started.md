@@ -8,6 +8,37 @@ The easiest way to get started programming with Asterisk is via Activities which
 
 The aim of Activities is to provide a high level abstracted API that lets you build complex telephony applications without requiring detailed knowledge of how the raw Asterisk interfaces work.
 
+# General Advice
+
+Dont' use dial plan if you can avoid it! Dialplan is slow and hard to debug.
+Instead do everything in AGI. Our call center system (Noojee Contact) is a seriously complex asterisk application and we have about 10 lines of dialplan. 
+
+This is all of our dialplan.
+
+```
+[Handset]
+; If the emergency number is dialed, don't muck about, just dial it!
+exten => ${emergency_number},1,Dial(default/${emergency_number})
+exten => ${emergency_number},n,Hangup()
+
+exten => _X.,1,Verbose(1,${CONTEXT}: Received handset call for "${EXTEN}" )
+exten => _X.,n,AGI(agi://127.0.0.1/route?targ=${EXTEN}&frcCtx=Pre-Handset)
+exten => _X.,n,Verbose(1,${CONTEXT}: Returned from Handset Agi")
+exten => _X.,n,Hangup
+
+[inbound]
+exten => _X.,1,Verbose(1,${CONTEXT}: Routing "${DID}" to route context Pre-inbound)
+exten => _X.,n,AGI(agi://127.0.0.1/route?targ=${DID}&frcCtx=Pre-inbound)
+exten => _X.,n,Verbose(1,${CONTEXT}: Returned from agi)
+exten => _X.,n,Hangup
+
+```
+Everything else is done with AGI and Activities with a sprinkling of Actions and Event handling (although we are working to replace all of these with Activities).
+
+Did you know you can originate directly into AGI? This is really powerful and eliminates the need for dialplan when doing AGI.
+
+# Configuring Asterisk
+
 Before you can use Asterisk-Java your Asterisk server must be configured to allow Asterisk Manager Interface (AMI) connections.
 
 To create an AMI connection point you need to configure:
@@ -26,7 +57,7 @@ write = system,call,log,verbose,command,agent,user
 
 Replace the ip address 1.1.1.1 with the ip address of the client that will run your asterisk-java application.
 
-Save manager.conf and restart Asterisk [asterisk should actually reload this file each time you attempt to make a manager connection.
+Save manager.conf and restart Asterisk [asterisk will actually reload this file each time you attempt to make a manager connection].
 
 Now create a java class file that implements AsteriskSettings
 
