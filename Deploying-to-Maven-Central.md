@@ -32,4 +32,5 @@ It is also necessary to add these entries to your maven settings.xml
              </properties>
         </profile>
      </profiles>
-`
+
+Once success full pushed to the staging repository, you must "release" it, there is (currently) a button at the top of the list of staging repositories to do this.
