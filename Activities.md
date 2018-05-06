@@ -7,19 +7,19 @@ These raw asterisk tools allow fantastic control over Asterisk but they are comp
 
 The aim of Activities is to hide the details behind Actions and Events and make working with Asterisk simple and intuitive.
 
-Lets have a look at the range of Activities available and how you accessing them.
+Lets have a look at the range of Activities available and how you access them.
 The [[Getting Started]] guide provides a detailed example of how to write your first activity and there is example code in the asterisk-java project under the package:
 
 ```
 package org.asteriskjava.examples.activities;
 
 ```
-Activities are accessed via the java PBX interface.
+Activities are accessed via the java 'PBX' interface.
 
 ```
 PBX pbx = PBXFactory.getActivePBX();
 ```
-Most activities have both a synchronous and an asynchronous method. The synchronous method is for quick and dirty functions but real programs should normally us the asynchronous method as the synchronous methods can result in your code hanging for long periods of time whilst a pbx action completes.
+Most activities have both a synchronous and an asynchronous method. The synchronous method is for quick and dirty functions but real programs should normally use the asynchronous method as the synchronous methods can result in your code hanging for long periods of time whilst a pbx action completes.
 
 You probably notice a few unfamiliar classes and interfaces when you start using Activities:
 * Call
@@ -44,6 +44,6 @@ For clarity:
 
 The Channel and EndPoint interface remove the above noted difficulties as well as delivering a collection of useful methods that can be performed on each of these interfaces.
 
-The second problem with passing channels with strings is that channels can be renamed during the life of a call.  Many asterisk-java applications fail to recognize that channels can be renamed (unless you us sjSIP available in Asterisk 13). Channel renames are temporary states that a channel goes through (during actions like transfers) but if you try to perform an operation on a channel whilst it is being renamed your action will fail.
+The second problem with passing channels with strings is that channels can be renamed during the life of a call.  Many asterisk-java applications fail to recognize that channels can be renamed (unless you us sjSIP available in Asterisk 13 in which case renaming goes away). Channel renames are temporary states that a channel goes through (during actions like transfers) but if you try to perform an operation on a channel whilst it is being renamed your action will fail.
 To fix this problem Activities actually use a ChannelProxy class which wraps a ChannelImpl class. When you receive a Channel you are actually receiving an ChannelProxy which then wraps the ChannelImpl. The power of the ChannelProxy is that it manages the underlying Asterisk channel through any rename events so that you can always be certain that if you manipulate a Channel your action will actually succeed even if a rename is in progress.
 
