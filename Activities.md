@@ -1,4 +1,4 @@
-Activities are a new layer coming to Asterisk-Java 2.0.
+Activities are a new layer in to Asterisk-Java 2.0.
 
 
 
